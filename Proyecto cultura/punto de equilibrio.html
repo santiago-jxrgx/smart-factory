@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Punto de Equilibrio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* FONDO ANIMADO */
+body{
+font-family:'Inter',sans-serif;
+color:#E5E7EB;
+background:linear-gradient(270deg,#020617,#0F172A,#020617);
+background-size:600% 600%;
+animation:fondo 12s ease infinite;
+}
+
+@keyframes fondo{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* CONTENEDOR */
+.container{
+max-width:900px;
+margin:auto;
+padding:40px;
+}
+
+/* TARJETA */
+.section{
+background:#111827;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* INPUTS */
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #374151;
+background:#020617;
+color:white;
+}
+
+/* BOTÓN */
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#00F5D4,#7C3AED);
+font-weight:bold;
+cursor:pointer;
+}
+
+/* RESULTADO */
+.resultado-box{
+margin-top:20px;
+padding:15px;
+background:#020617;
+border-radius:10px;
+}
+
+/* GRÁFICA */
+canvas{
+margin-top:20px;
+background:#020617;
+border-radius:10px;
+padding:10px;
+}
+
+/* TABLA */
+table{
+width:100%;
+margin-top:15px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+border-bottom:1px solid #1f2937;
+}
+
+th{
+background:#111827;
+color:#00F5D4;
+}
+
+tr:hover{
+background:#0F172A;
+}
+
+/* ===== BOTONES DE NAVEGACIÓN ===== */
+.nav-btns{
+display:flex;
+justify-content:center; /* centra horizontal */
+gap:10px;
+margin-bottom:20px;
+}
+.nav-btns button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:rgba(0,0,0,0.4);
+color:white;
+cursor:pointer;
+font-weight:600;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.nav-btns button:hover{
+background:rgba(255,255,255,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== BOTONES DE NAVEGACIÓN ===== -->
+<div class="nav-btns">
+<button onclick="irIndex()">🏠 Inicio</button>
+<button onclick="irUnidades()">📚 Unidades</button>
+</div>
+
+<div class="container">
+<div class="section">
+
+<h2>📊 Calculadora de Punto de Equilibrio</h2>
+
+<input type="number" id="cf" placeholder="Costos fijos ($)">
+<input type="number" id="p" placeholder="Precio de venta ($)">
+<input type="number" id="cv" placeholder="Costo variable ($)">
+
+<button onclick="calcular()">Calcular</button>
+
+<div class="resultado-box">
+<h3 id="resUnidades"></h3>
+<h4 id="resDinero"></h4>
+<p id="explicacion"></p>
+</div>
+
+<canvas id="graficaPE"></canvas>
+
+<h3>📋 Tabla de valores</h3>
+<table id="tablaPE">
+<thead>
+<tr>
+<th>Unidades</th>
+<th>Ingresos</th>
+<th>Costos</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+
+let chart;
+
+function calcular(){
+
+let CF = parseFloat(document.getElementById("cf").value);
+let P = parseFloat(document.getElementById("p").value);
+let CV = parseFloat(document.getElementById("cv").value);
+
+if(isNaN(CF)||isNaN(P)||isNaN(CV)){
+alert("Completa todos los campos");
+return;
+}
+
+if(P<=CV){
+alert("El precio debe ser mayor al costo variable");
+return;
+}
+
+let PE = Math.round(CF/(P-CV));
+let ventas = Math.round(PE*P);
+
+document.getElementById("resUnidades").innerText =
+"📦 Unidades: " + PE;
+
+document.getElementById("resDinero").innerText =
+"💰 Ventas: $" + ventas.toLocaleString();
+
+document.getElementById("explicacion").innerText =
+"Debes vender " + PE + " unidades para cubrir costos.";
+
+let unidades=[], ingresos=[], costos=[];
+
+for(let i=0;i<=PE*2;i+=Math.max(1,Math.round(PE/10))){
+unidades.push(i);
+ingresos.push(Math.round(i*P));
+costos.push(Math.round(CF+(i*CV)));
+}
+
+if(chart){chart.destroy();}
+
+let ctx=document.getElementById("graficaPE").getContext("2d");
+
+chart=new Chart(ctx,{
+type:'line',
+data:{
+labels:unidades,
+datasets:[
+{label:'Ingresos',data:ingresos,borderWidth:3},
+{label:'Costos',data:costos,borderWidth:3}
+]
+},
+options:{
+plugins:{legend:{labels:{color:'white'}}},
+scales:{
+x:{ticks:{color:'white'}},
+y:{ticks:{color:'white'}}
+}
+}
+});
+
+let tbody=document.querySelector("#tablaPE tbody");
+tbody.innerHTML="";
+
+for(let i=0;i<unidades.length;i++){
+tbody.innerHTML+=`
+<tr>
+<td>${unidades[i]}</td>
+<td>$${ingresos[i].toLocaleString()}</td>
+<td>$${costos[i].toLocaleString()}</td>
+</tr>`;
+}
+
+}
+
+/* ===== NAVEGACIÓN ===== */
+function irIndex(){
+window.location.href="indexnuevo.html";
+}
+
+function irUnidades(){
+window.location.href="centrodeunidades.html";
+}
+
+</script>
+
+</body>
+</html>

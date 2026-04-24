@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Factory System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== RESET GENERAL ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--bg:#0B0F1A;
+--primary:#00F5D4;
+--secondary:#7C3AED;
+--accent:#38BDF8;
+--text:#E5E7EB;
+--muted:#9CA3AF;
+}
+
+/* ===== BODY ===== */
+body{
+font-family:'Inter',sans-serif;
+background:radial-gradient(circle at top,#0F172A,#020617);
+color:var(--text);
+}
+
+/* ===== HEADER ===== */
+header{
+background:rgba(15,23,42,0.7);
+backdrop-filter:blur(10px);
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+}
+
+h1{
+background:linear-gradient(90deg,var(--primary),var(--accent));
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.logo img{width:100px}
+
+/* ===== NAV ===== */
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+}
+
+/* ===== CONTENEDOR ===== */
+.container{padding:50px}
+
+/* ===== CARDS ===== */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:#111827;
+padding:30px;
+border-radius:20px;
+transition:0.4s;
+cursor:pointer; /* importante: indica que es clickeable */
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+.card h3{color:var(--primary)}
+.card p{color:var(--muted)}
+
+/* ===== SECCIÓN DETALLE (NUEVA) ===== */
+.detail{
+display:none; /* oculto por defecto */
+margin-top:40px;
+background:#020617;
+padding:30px;
+border-radius:20px;
+animation:fade 0.5s ease;
+}
+
+.detail img{
+width:100%;
+max-width:400px;
+border-radius:15px;
+margin-top:20px;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== BOTÓN VOLVER ===== */
+.back{
+margin-top:20px;
+display:inline-block;
+padding:10px 20px;
+background:var(--secondary);
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:40px;
+color:var(--muted);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Smart Factory System</h1>
+<div class="logo"><img src="logoo.png"></div>
+<nav>
+<a href="#">Inicio</a>
+</nav>
+</header>
+
+<div class="container">
+
+<h2>¿A qué nos dedicamos?</h2>
+
+<!-- ===== TARJETAS PRINCIPALES ===== -->
+<div class="cards">
+
+<!-- CARD 1 -->
+<div class="card" onclick="showDetail('auto')">
+<h3>Automatización Industrial</h3>
+<p>Haz clic para ver más</p>
+</div>
+
+<!-- CARD 2 -->
+<div class="card" onclick="showDetail('software')">
+<h3>Software de Mantenimiento</h3>
+<p>Haz clic para ver más</p>
+</div>
+
+<!-- CARD 3 -->
+<div class="card" onclick="showDetail('soporte')">
+<h3>Soporte Técnico</h3>
+<p>Haz clic para ver más</p>
+</div>
+
+</div>
+
+<!-- ===== DETALLE AUTOMATIZACIÓN ===== -->
+<div id="auto" class="detail">
+<h2>Automatización Industrial</h2>
+<p>Implementamos soluciones avanzadas con PLC, sensores inteligentes y sistemas de control industrial para optimizar procesos productivos.</p>
+<img src="https://images.unsplash.com/photo-1581091870627-3a7b1a4a7f6b">
+<div class="back" onclick="hideDetails()">Volver</div>
+</div>
+
+<!-- ===== DETALLE SOFTWARE ===== -->
+<div id="software" class="detail">
+<h2>Software de Mantenimiento</h2>
+<p>Desarrollamos plataformas para gestión de activos, inventarios y mantenimiento predictivo con análisis de datos.</p>
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+<div class="back" onclick="hideDetails()">Volver</div>
+</div>
+
+<!-- ===== DETALLE SOPORTE ===== -->
+<div id="soporte" class="detail">
+<h2>Soporte Técnico</h2>
+<p>Ofrecemos monitoreo en tiempo real, soporte IT y gestión de infraestructura tecnológica empresarial.</p>
+<img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f">
+<div class="back" onclick="hideDetails()">Volver</div>
+</div>
+
+<!-- ===== SECCIÓN UNIDADES (PARA TAREAS) ===== -->
+<div class="container">
+<h2 style="margin-top:50px;">Unidades / Temas</h2>
+<div class="cards">
+
+<!-- Puedes duplicar estos bloques para más temas -->
+<div class="card">
+<h3>Unidades y trabajos</h3>
+<p>Contexto de la empresa</p>
+<a href="centrodeunidades.html" style="color:var(--accent);display:block;margin-top:10px;">Ir al tema →</a>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>PROYECTO ESCOLAR | © 2026 Smart Factory Systems</p>
+</footer>
+
+<script>
+
+// ===== FUNCIÓN PARA MOSTRAR DETALLE =====
+function showDetail(id){
+
+// Oculta todas las secciones primero
+document.querySelectorAll('.detail').forEach(d => d.style.display='none');
+
+// Muestra la sección seleccionada
+document.getElementById(id).style.display='block';
+
+// Scroll automático hacia la info
+window.scrollTo({top:600,behavior:'smooth'});
+}
+
+// ===== FUNCIÓN PARA REGRESAR =====
+function hideDetails(){
+
+document.querySelectorAll('.detail').forEach(d => d.style.display='none');
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+</script>
+
+</body>
+</html>

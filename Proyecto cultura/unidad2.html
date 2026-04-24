@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>Unidad 2 - Desarrollo del proyecto</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Inter',sans-serif;
+background:radial-gradient(circle at top,#0F172A,#020617);
+color:#E5E7EB;
+}
+
+/* ===== HEADER ===== */
+header{
+background:linear-gradient(90deg,#00F5D4,#7C3AED);
+color:black;
+text-align:center;
+padding:30px;
+}
+
+/* ===== CONTENEDOR ===== */
+.container{
+max-width:1100px;
+margin:auto;
+padding:40px;
+}
+
+/* ===== TARJETAS ===== */
+.section{
+background:linear-gradient(145deg,#111827,#020617);
+margin-bottom:25px;
+padding:25px;
+border-radius:15px;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+/* efecto luz */
+.section::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(0,245,212,0.2),transparent);
+transition:0.6s;
+}
+
+.section:hover::before{
+left:100%;
+}
+
+.section:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+.section h2{
+color:#00F5D4;
+margin-bottom:10px;
+}
+
+.section p{
+color:#9CA3AF;
+line-height:1.6;
+}
+
+/* ===== GALERÍA ===== */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:15px;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* ===== BOTONES ===== */
+.back{
+display:inline-block;
+margin-top:20px;
+margin-right:10px;
+padding:10px 18px;
+background:linear-gradient(90deg,#2563EB,#1E40AF);
+color:white;
+text-decoration:none;
+border-radius:8px;
+transition:0.3s;
+}
+
+.back:hover{
+transform:scale(1.05);
+}
+
+/* ===== ANIMACIÓN ENTRADA ===== */
+.section{
+opacity:0;
+transform:translateY(30px);
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Unidad 2 - Análisis del mercado</h1>
+</header>
+
+<div class="container">
+
+<!-- ===== TEMA 2.1 ===== -->
+<div class="section">
+<h2>2.1 Análisis del mercado</h2>
+<p> El análisis del mercado consiste en estudiar el entorno en el que se ofrecerá un producto, considerando aspectos como los clientes, 
+    la competencia, los precios y las tendencias, con el fin de evaluar su viabilidad. En este contexto, primero se define el producto principal, detallando sus características, 
+    utilidad y el valor que aporta al consumidor, así como los productos secundarios o complementarios que pueden generarse para ampliar la oferta y aumentar las oportunidades de ingreso.
+Posteriormente, se establece la política de precios, la cual se basa en factores como los costos de producción, los precios de la competencia, el poder adquisitivo del mercado objetivo y la
+estrategia comercial que se desea aplicar, buscando siempre un equilibrio entre competitividad y rentabilidad. Además, se analiza el perfil del mercado o la demanda, identificando al 
+cliente objetivo en función de sus características como edad, ingresos, necesidades, hábitos de consumo y frecuencia de compra.
+También se consideran las perspectivas del mercado, evaluando su posible evolución a futuro, incluyendo tendencias de crecimiento, 
+cambios tecnológicos, sociales o económicos, así como los riesgos que podrían influir en la demanda. Finalmente, se analiza la posibilidad de desarroll
+o del proyecto, es decir, el potencial de crecimiento del negocio mediante la expansión a nuevos mercados, la diversificación de productos o el incremento en la capacidad de producción.
+En conjunto, este análisis permite tomar decisiones informadas y estratégicas para asegurar el éxito y la sostenibilidad del producto en el mercado.</p>
+
+</div>
+
+<!-- ===== TEMA 2.2 ===== -->
+<div class="section">
+<h2> 2.2 Análisis de la competencia</h2>
+<p> El análisis de la competencia consiste en estudiar a las empresas o negocios que ofrecen productos similares, 
+    con el objetivo de entender su comportamiento y posicionamiento en el mercado. En primer lugar, se realiza un análisis de los competidores, 
+    identificando quiénes son, qué productos ofrecen, cuáles son sus fortalezas y debilidades, y qué estrategias utilizan para atraer clientes.
+Además, se evalúa el volumen de ventas de estos competidores, lo que permite estimar cuánto venden en un periodo determinado y entender
+el nivel de demanda existente. A partir de esto, se analiza su participación en el mercado, es decir, el porcentaje que cada competidor 
+ocupa dentro del total de ventas del sector, lo que ayuda a identificar líderes y oportunidades para posicionarse.
+También se desarrolla un pronóstico de ventas, que consiste en estimar las ventas futuras del negocio basándose en datos actuales del mercado,
+ tendencias y comportamiento de los consumidores. Finalmente, se identifican las oportunidades de mercado, detectando necesidades no cubiertas, 
+ nichos disponibles o áreas donde la competencia es débil, lo que permite aprovechar ventajas y diferenciar el producto.
+En conjunto, este análisis ayuda a tomar decisiones estratégicas para competir de manera efectiva y aprovechar mejor las condiciones del mercado.</p>
+</div>
+
+<!-- ===== TEMA 2.3 ===== -->
+<div class="section">
+<h2>2.3 Plan de marketing</h2>
+<p> El plan de marketing es el conjunto de estrategias y acciones que una empresa desarrolla para posicionar su producto en el mercado y alcanzar a sus clientes de manera efectiva. 
+    En primer lugar, se define la distribución, es decir, los canales a través de los cuales el producto llegará al consumidor, ya sea de forma directa o mediante intermediarios.
+También se establecen las relaciones de negocios, que incluyen los vínculos con proveedores, distribuidores y socios estratégicos que facilitan la 
+operación y comercialización del producto. Asimismo, se analiza la infraestructura disponible, considerando los recursos físicos como instalaciones, equipos y tecnología necesarios para el funcionamiento del negocio.
+Otro aspecto importante es la ubicación de la empresa y los costos asociados, ya que el lugar donde se establece influye en factores como el acceso a clientes, 
+transporte, renta y servicios. Además, se define la fuerza de ventas, es decir, el equipo encargado de ofrecer y vender el producto, incluyendo su organización, capacitación y funciones.
+Finalmente, se desarrollan las estrategias de promoción y publicidad, que buscan dar a conocer el producto y atraer clientes mediante distintos medios, como redes sociales, anuncios, promociones u otras herramientas de comunicación.
+En conjunto, el plan de marketing permite organizar de manera estratégica todos los elementos necesarios para lograr el éxito comercial del producto.</p>
+</div>
+
+</div>
+
+<!-- BOTONES -->
+<a class="back" href="centrodeunidades.html">📚 Ver unidades</a>
+<a class="back" href="indexnuevo.html">⬅ Inicio</a>
+
+</div>
+
+<script>
+
+// animación al cargar
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('load', () => {
+    sections.forEach((sec, i) => {
+        setTimeout(()=>{
+            sec.classList.add('show');
+        }, i * 150);
+    });
+});
+
+</script>
+
+</body>
+</html>

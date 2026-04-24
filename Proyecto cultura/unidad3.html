@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>Unidad 2 - Desarrollo del proyecto</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Inter',sans-serif;
+background:radial-gradient(circle at top,#0F172A,#020617);
+color:#E5E7EB;
+}
+
+/* ===== HEADER ===== */
+header{
+background:linear-gradient(90deg,#00F5D4,#7C3AED);
+color:black;
+text-align:center;
+padding:30px;
+}
+
+/* ===== CONTENEDOR ===== */
+.container{
+max-width:1100px;
+margin:auto;
+padding:40px;
+}
+
+/* ===== TARJETAS ===== */
+.section{
+background:linear-gradient(145deg,#111827,#020617);
+margin-bottom:25px;
+padding:25px;
+border-radius:15px;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+/* efecto luz */
+.section::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(0,245,212,0.2),transparent);
+transition:0.6s;
+}
+
+.section:hover::before{
+left:100%;
+}
+
+.section:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+.section h2{
+color:#00F5D4;
+margin-bottom:10px;
+}
+
+.section p{
+color:#9CA3AF;
+line-height:1.6;
+}
+
+/* ===== GALERÍA ===== */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:15px;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* ===== BOTONES ===== */
+.back{
+display:inline-block;
+margin-top:20px;
+margin-right:10px;
+padding:10px 18px;
+background:linear-gradient(90deg,#2563EB,#1E40AF);
+color:white;
+text-decoration:none;
+border-radius:8px;
+transition:0.3s;
+}
+
+.back:hover{
+transform:scale(1.05);
+}
+
+/* ===== ANIMACIÓN ENTRADA ===== */
+.section{
+opacity:0;
+transform:translateY(30px);
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Unidad 3 - Procesosproductivos</h1>
+</header>
+
+<div class="container">
+
+<!-- ===== TEMA 3.1 ===== -->
+<div class="section">
+<h2>3.1 proceso productivo.</h2>
+<p> El proceso productivo comprende el conjunto de actividades necesarias para transformar las materias primas en un producto final 
+listo para su venta. En primer lugar, se realiza la descripción del proceso productivo, donde se detallan todas las etapas de producción, 
+desde la recepción de los insumos hasta la obtención del producto terminado, incluyendo los métodos, técnicas y procedimientos utilizados.
+Asimismo, se identifican las materias primas, es decir, los recursos básicos necesarios para la elaboración del producto, considerando su calidad,
+ costos y proveedores. Este aspecto es clave para asegurar la continuidad y eficiencia del proceso productivo.
+Por otro lado, se analiza la disponibilidad de capital y mano de obra. El capital se refiere a los recursos financieros 
+necesarios para adquirir maquinaria, herramientas, instalaciones y cubrir costos operativos, mientras que la mano de obra incluye al personal requerido, 
+sus habilidades, experiencia y cantidad necesaria para llevar a cabo la producción.
+En conjunto, estos elementos permiten organizar y optimizar el proceso productivo,
+ asegurando que se realice de manera eficiente, rentable y sostenible.</p>
+
+</div>
+
+<!-- ===== TEMA 3.2 ===== -->
+<div class="section">
+<h2>3.2 Tecnologías de productos y servicios.</h2>
+<p> La tecnología del producto o servicio se refiere al conjunto de conocimientos, herramientas, 
+    equipos y métodos utilizados para su desarrollo, producción o prestación. En primer lugar, 
+    se destaca la importancia de la tecnología, ya que influye directamente en la calidad del producto, la eficiencia del proceso, 
+    la reducción de costos y la capacidad de innovación, permitiendo a la empresa mantenerse competitiva en el mercado.
+Posteriormente, se realiza la selección de la tecnología, considerando factores como el tipo de producto, el nivel de producción requerido, 
+los costos, la facilidad de uso, el mantenimiento y la disponibilidad en el mercado. Esta elección debe adaptarse a las necesidades y posibilidades de
+ la empresa para garantizar un funcionamiento óptimo.
+Finalmente, se analizan los medios de adquisición de la tecnología, que pueden incluir la compra directa, arrendamiento,
+ licencias o alianzas con proveedores. En este punto también se lleva a cabo un análisis de cotización de fabricantes, 
+ comparando precios, calidad, características técnicas, garantías y servicios adicionales, con el fin de elegir la opción más conveniente.
+En conjunto, estos elementos permiten asegurar que la tecnología utilizada sea adecuada, accesible y eficiente para el desarrollo del producto o servicio.</p>
+</div>
+
+<!-- ===== TEMA 3.3 ===== -->
+<div class="section">
+<h2>3.3 Diagrama del flujo del proceso.</h2>
+<p> Los diagramas de flujo de proceso representan de manera gráfica y ordenada cada una de las etapas del proceso productivo, 
+    permitiendo visualizar la secuencia de actividades, identificar posibles mejoras y optimizar recursos. A partir de estos diagramas, 
+    se determina la maquinaria o equipo requerido, es decir, las herramientas, máquinas y tecnología necesarias para llevar a cabo cada etapa del proceso de manera eficiente.
+Asimismo, se analizan el tiempo y el espacio, considerando cuánto tiempo toma cada actividad y cómo se distribuyen las áreas de trabajo dentro de las instalaciones
+ para evitar retrasos y aprovechar mejor el espacio disponible. También se evalúa la distancia viajada o transporte, que se refiere al movimiento de materiales dentro del proceso, 
+ buscando reducir recorridos innecesarios para ahorrar tiempo y costos.
+Por otro lado, se determinan las necesidades de inventario, estableciendo la cantidad de materias primas, productos en proceso y productos terminados que se deben mantener 
+para asegurar la continuidad de la producción sin excesos o faltantes. Además, se definen los métodos de producción y el equipo, seleccionando la forma más eficiente de 
+fabricar el producto junto con la tecnología adecuada.
+Finalmente, se establecen los requerimientos de personal, identificando el número de trabajadores necesarios, sus funciones, habilidades y 
+nivel de capacitación requerido para operar correctamente dentro del proceso productivo.
+En conjunto, estos elementos permiten organizar y optimizar la producción, mejorando la eficiencia, reduciendo costos y asegurando un flujo de trabajo adecuado.</p>
+</div>
+
+<!-- ===== AGREGA MÁS TEMAS ===== -->
+<div class="section">
+<h2>3.4 Proveedores.</h2>
+<p> El análisis de proveedores se enfoca en identificar y evaluar a las empresas o personas que suministran las materias primas, 
+    insumos o servicios necesarios para la operación del negocio. En primer lugar, se considera la localización y las condiciones 
+    de abastecimiento, es decir, dónde se encuentran los proveedores, qué tan accesibles son y bajo qué condiciones entregan sus productos, 
+    incluyendo tiempos de entrega, costos, calidad y formas de pago.
+Posteriormente, se establecen criterios de evaluación, los cuales permiten comparar y seleccionar a los mejores proveedores.
+ Estos criterios pueden incluir aspectos como precio, calidad, confiabilidad, capacidad de suministro, cumplimiento de tiempos y servicio al cliente.
+Finalmente, se analizan las alianzas estratégicas, que consisten en establecer relaciones de colaboración a largo plazo con 
+proveedores clave. Estas alianzas pueden generar beneficios como mejores precios, prioridad en el suministro, mayor estabilidad y oportunidades de crecimiento conjunto.
+En conjunto, este análisis permite asegurar un abastecimiento eficiente, continuo y de calidad, lo cual es fundamental para el buen funcionamiento del proceso productivo.</p>
+</div>
+
+<div class="section">
+<h2>3.5 Normativa. </h2>
+<p> La normatividad comprende el conjunto de leyes, regulaciones y disposiciones legales que una empresa debe cumplir para operar
+     de manera formal y segura. En primer lugar, se consideran los requerimientos de espacio, los cuales establecen las condiciones mínimas que deben 
+     cumplir las instalaciones en cuanto a tamaño, seguridad, higiene y funcionalidad según el tipo de actividad.
+Asimismo, se incluyen las licencias y trámites gubernamentales necesarios para el funcionamiento del negocio, como permisos de operación, 
+registros fiscales y autorizaciones específicas, los cuales varían según la ubicación y el giro de la empresa. También se desarrolla un 
+programa de implementación, que organiza de manera cronológica los pasos necesarios para cumplir con todas las regulaciones antes de iniciar operaciones.
+Por otro lado, se toman en cuenta los derechos del consumidor, asegurando que el producto o servicio cumpla con estándares de calidad, información 
+clara y condiciones justas para los clientes. Además, se consideran aspectos de propiedad industrial y prácticas desleales, protegiendo marcas, 
+diseños o patentes, y evitando acciones que afecten la competencia de manera injusta.
+Finalmente, se aborda la privacidad y protección de datos personales, garantizando que la información de los clientes sea manejada de
+ forma segura, confidencial y conforme a la legislación vigente.
+En conjunto, el cumplimiento de la normatividad permite que la empresa opere legalmente, genere confianza en los clientes y evite sanciones o problemas legales.</p>
+</div>
+<!-- ===== TRABAJOS ===== -->
+<div class="section">
+<h2>2.X Trabajos realizados</h2>
+
+<div class="gallery">
+<img src="imagenes/unidad2_1.jpg">
+<img src="imagenes/unidad2_2.jpg">
+<img src="imagenes/unidad2_3.jpg">
+</div>
+
+</div>
+
+<!-- BOTONES -->
+<a class="back" href="centrodeunidades.html">📚 Ver unidades</a>
+<a class="back" href="indexnuevo.html">⬅ Inicio</a>
+
+</div>
+
+<script>
+
+// animación al cargar
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('load', () => {
+    sections.forEach((sec, i) => {
+        setTimeout(()=>{
+            sec.classList.add('show');
+        }, i * 150);
+    });
+});
+
+</script>
+
+</body>
+</html>
